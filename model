@@ -1,0 +1,66 @@
+import java.util.Random;
+import java.util.Scanner;
+
+public class Highlight2DArray {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Random rand = new Random();
+
+        System.out.print("Enter array size (for NxN array): ");
+        int n = sc.nextInt();
+
+        int[][] arr = new int[n][n];
+        int[] evenNumbers = {2, 4, 6, 8, 10, 12, 14, 16, 18, 20};
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                arr[i][j] = evenNumbers[rand.nextInt(evenNumbers.length)];
+            }
+        }
+        System.out.println(" Generated 2D array:");
+        printHeader(n);
+        printArray(arr, n, -1);
+
+  
+        System.out.print(" Enter a number to highlight (even number 2-20): ");
+        int highlight = sc.nextInt();
+
+        System.out.println(" Array with " + highlight + " highlighted:");
+        int count = printArray(arr, n, highlight);
+        System.out.println(" Number " + highlight + " appeared " + count + " time(s)");
+    }
+
+    static void printHeader(int n) {
+        System.out.print("   ");
+        for (int j = 0; j < n; j++) {
+            System.out.printf("%02d ", j);
+        }
+        System.out.println();
+        System.out.print("   ");
+        for (int j = 0; j < n; j++) {
+            System.out.print("---");
+        }
+        System.out.println();
+    }
+
+    static int printArray(int[][] arr, int n, int highlight) {
+        int count = 0;
+        for (int i = 0; i < n; i++) {
+            System.out.printf("%02d|", i);
+            for (int j = 0; j < n; j++) {
+                if (arr[i][j] == highlight) {
+                    System.out.printf("[%2d]", highlight);
+                    count++;
+                } else {
+                    System.out.printf(" %2d ", arr[i][j]);
+                }
+            }
+            System.out.println("|");
+            System.out.print("   ");
+            for (int j = 0; j < n; j++) {
+                System.out.print("---");
+            }
+            System.out.println();
+        }
+        return count;
+    }
+}
